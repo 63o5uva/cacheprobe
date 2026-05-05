@@ -1,0 +1,18 @@
+{
+  "name": "cacheprobe",
+  "version": "0.1.0",
+  "description": "Probe HTTP cache headers for a URL list and report freshness lifetimes.",
+  "type": "module",
+  "bin": {
+    "cacheprobe": "src/cli.ts"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  },
+  "author": "Claire Sutton",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
