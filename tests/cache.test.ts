@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { analyze, parseAgeHeader, parseCacheControl, parseHttpDate, secondsDirective } from "../src/cache.ts";
+import {
+  analyze,
+  formatReport,
+  parseAgeHeader,
+  parseCacheControl,
+  parseHttpDate,
+  secondsDirective,
+} from "../src/cache.ts";
 import { parseUrlList } from "../src/probe.ts";
 
 test("parses bare and quoted directives", () => {
@@ -54,6 +61,11 @@ test("flags expired and uncacheable responses", () => {
   assert.equal(analyze(noStore).verdict, "uncacheable");
   const validatorOnly = new Headers({ "last-modified": "Thu, 01 Jan 1970 00:01:00 GMT" });
   assert.equal(analyze(validatorOnly).verdict, "unvalidated");
+});
+
+test("formats report details for text output", () => {
+  const headers = new Headers({ "cache-control": "public, max-age=600", age: "60", etag: '"v2"' });
+  assert.equal(formatReport(analyze(headers)), "fresh ttl=600s remaining=540s age=60s etag");
 });
 
 test("splits url lists and skips comments", () => {
